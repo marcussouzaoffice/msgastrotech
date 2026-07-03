@@ -89,7 +89,7 @@ const receitas = {
       { nome: 'Cura', tipo: '%', valor: 0.25 },
       { nome: 'Pimenta bode', tipo: 'gkg', valor: 2 },
       { nome: 'Pequi in natura', tipo: '%', valor: 10 },
-      { nome: 'Cebolinha', tipo: 'gosto' }
+      { nome: 'Cebolinha', tipo: 'gkg', valor: 4.3 }
     ],
     Frangolone: [
       { nome: 'Água', tipo: '%', valor: 30 },
@@ -97,6 +97,7 @@ const receitas = {
       { nome: 'Alho in natura', tipo: '%', valor: 1 },
       { nome: 'Liga Gel', tipo: '%', valor: 0.5 },
       { nome: 'Cura', tipo: '%', valor: 0.25 },
+      { nome: 'Pimenta bode', tipo: 'gkg', valor: 2 },
       { nome: 'Queijo coalho', tipo: 'gkg', valor: 70 },
       { nome: 'Queijo provolone', tipo: 'gkg', valor: 70 },
       { nome: 'Manjerona', tipo: 'gkg', valor: 2 }
@@ -121,7 +122,7 @@ const receitas = {
       { nome: 'Pimenta bode', tipo: 'gkg', valor: 2 },
       { nome: 'Tomate', tipo: 'gkg', valor: 130 },
       { nome: 'Queijo coalho', tipo: 'gkg', valor: 140 },
-      { nome: 'Manjericão', tipo: 'gosto' }
+      { nome: 'Manjericão', tipo: 'gkg', valor: 120 }
     ]
   },
 
@@ -135,10 +136,9 @@ const receitas = {
       { nome: 'Cura', tipo: '%', valor: 0.25 },
       { nome: 'Pimenta bode', tipo: 'gkg', valor: 2 },
       { nome: 'Queijo coalho', tipo: 'gkg', valor: 120 },
-      { nome: 'Cebolinha', tipo: 'gosto' }
+      { nome: 'Cebolinha', tipo: 'gkg', valor: 4.3 }
     ],
     Pantaneira: [
-      { nome: 'Leite', tipo: '%', valor: 40 },
       { nome: 'Água', tipo: '%', valor: 30 },
       { nome: 'Sal', tipo: '%', valor: 2 },
       { nome: 'Cachaça', tipo: '%', valor: 10 },
@@ -244,7 +244,7 @@ const receitas = {
     { nome: 'Pimenta bode', tipo: 'gkg', valor: 2 },
     { nome: 'Queijo coalho', tipo: 'gkg', valor: 120 },
     { nome: 'Pimenta dedo de moça', tipo: 'unidkg', valor: 1 },
-    { nome: 'Sálvia', tipo: 'gosto' }
+    { nome: 'Salsa', tipo: 'gosto' }
   ],
 
   Apimentada: [
