@@ -122,7 +122,7 @@ const receitas = {
       { nome: 'Pimenta bode', tipo: 'gkg', valor: 2 },
       { nome: 'Tomate', tipo: 'gkg', valor: 130 },
       { nome: 'Queijo coalho', tipo: 'gkg', valor: 140 },
-      { nome: 'Manjericão', tipo: 'gkg', valor: 120 }
+      { nome: 'Manjericão', tipo: 'gkg', valor: 18 }
     ]
   },
 
@@ -136,7 +136,7 @@ const receitas = {
       { nome: 'Cura', tipo: '%', valor: 0.25 },
       { nome: 'Pimenta bode', tipo: 'gkg', valor: 2 },
       { nome: 'Queijo coalho', tipo: 'gkg', valor: 120 },
-      { nome: 'Cebolinha', tipo: 'gkg', valor: 4.3 }
+      { nome: 'Cebolinha', tipo: 'gkg', valor: 48 }
     ],
     Pantaneira: [
       { nome: 'Água', tipo: '%', valor: 30 },
@@ -170,9 +170,9 @@ const receitas = {
       { nome: 'Cura', tipo: '%', valor: 0.25 },
       { nome: 'Pimenta bode', tipo: 'gkg', valor: 2 },
       { nome: 'Queijo coalho', tipo: 'gkg', valor: 140 },
-      { nome: 'Azeitona', tipo: 'gkg', valor: 100 },
-      { nome: 'Cebolinha', tipo: 'gosto' },
-      { nome: 'Salsa', tipo: 'gosto' }
+      { nome: 'Azeitona', tipo: 'gkg', valor: 10 },
+      { nome: 'Cebolinha', tipo: 'gkg', valor: 44 },
+      { nome: 'Salsa', tipo: 'gkg', valor: 2.70 }
     ],
     'Costela Angus': [
       { nome: 'Água', tipo: '%', valor: 30 },
@@ -243,8 +243,8 @@ const receitas = {
     { nome: 'Cura', tipo: '%', valor: 0.25 },
     { nome: 'Pimenta bode', tipo: 'gkg', valor: 2 },
     { nome: 'Queijo coalho', tipo: 'gkg', valor: 120 },
-    { nome: 'Pimenta dedo de moça', tipo: 'unidkg', valor: 1 },
-    { nome: 'Salsa', tipo: 'gosto' }
+    { nome: 'Pimenta dedo de moça', tipo: 'unidkg', valor: 2 },
+    { nome: 'Salsa', tipo: 'gkg', valor: 7 }
   ],
 
   Apimentada: [
