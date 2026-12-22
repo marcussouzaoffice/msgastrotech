@@ -293,108 +293,18 @@ TOPBAR PADRÃO MS GASTRO TECH
 }
 
 
-/* =========================
-   IMPRESSÃO PROFISSIONAL A4
-========================= */
-.print-cabecalho {
-  display: block;
-  width: 100%;
-  max-width: 760px;
-  margin: 0 auto 18px;
-  color: #222;
-}
-.print-marca {
-  font-size: 19px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  text-align: center;
-}
-.print-submarca {
-  margin-top: 3px;
-  color: #6b0f1a;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-align: center;
-}
-.print-cabecalho h1 {
-  margin: 22px 0 12px;
-  color: #222;
-  font-size: 20px;
-  text-align: center;
-}
-.print-linha {
-  height: 3px;
-  margin: 0 0 18px;
-  background: #6b0f1a;
-}
-.print-dados {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px 22px;
-  margin-bottom: 22px;
-}
-.print-dados div {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 8px 10px;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-}
-.print-dados span {
-  color: #666;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: .7px;
-}
-.print-dados strong {
-  color: #222;
-  font-size: 13px;
-}
-.print-cabecalho h2 {
-  margin: 0;
-  padding: 10px 12px;
+/* BOTÃO DE IMPRESSÃO */
+.btn-print {
   background: #6b0f1a;
   color: #fff;
-  font-size: 13px;
-  letter-spacing: .5px;
-}
-.tabela-impressao {
-  width: 100%;
-  max-width: 760px;
-  margin: 0 auto;
-  border-collapse: collapse;
-  border-radius: 0;
-  background: #fff;
-  color: #222;
-}
-.tabela-impressao th {
-  padding: 10px 12px;
-  background: #eee;
-  color: #222;
-  border: 1px solid #ccc;
-  font-size: 12px;
-}
-.tabela-impressao td {
-  padding: 9px 12px;
-  color: #222;
-  border: 1px solid #ddd;
-  font-size: 12px;
-}
-.tabela-impressao .qtd {
-  color: #222;
-}
-.tabela-impressao .total th {
-  background: #f2e8e9;
-  color: #6b0f1a;
-  font-size: 13px;
 }
 
+/* IMPRESSÃO DA PRÓPRIA RECEITA GERADA - A4 PRETO E BRANCO */
 @page {
   size: A4 portrait;
-  margin: 14mm;
+  margin: 15mm;
 }
+
 @media print {
   html, body {
     width: 210mm !important;
@@ -402,88 +312,100 @@ TOPBAR PADRÃO MS GASTRO TECH
     margin: 0 !important;
     padding: 0 !important;
     background: #fff !important;
-    color: #222 !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
+    color: #000 !important;
+    -webkit-print-color-adjust: economy !important;
+    print-color-adjust: economy !important;
   }
+
   body * {
     visibility: hidden !important;
   }
+
   #resultado, #resultado * {
     visibility: visible !important;
   }
+
   #resultado {
     position: absolute !important;
-    left: 0 !important;
     top: 0 !important;
+    left: 0 !important;
     width: 100% !important;
     max-width: none !important;
     margin: 0 !important;
     padding: 0 !important;
-    background: #fff !important;
-    color: #222 !important;
     overflow: visible !important;
+    background: #fff !important;
+    color: #000 !important;
   }
+
   #resultado h3 {
-    display: none !important;
+    margin: 0 0 14px !important;
+    padding: 0 0 10px !important;
+    border-bottom: 2px solid #000 !important;
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 20px !important;
+    text-align: left !important;
   }
+
   #resultado table {
-    page-break-inside: auto;
-  }
-  #resultado tr {
-    page-break-inside: avoid;
-    page-break-after: auto;
-  }
-  #resultado thead {
-    display: table-header-group;
-  }
-  .print-cabecalho, .tabela-impressao {
-    max-width: none !important;
-  }
-  .tabela-impressao {
     display: table !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    border-collapse: collapse !important;
+    border: 1px solid #000 !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+    color: #000 !important;
+    page-break-inside: auto !important;
   }
-  .tabela-impressao tr {
+
+  #resultado thead {
+    display: table-header-group !important;
+  }
+
+  #resultado tbody {
+    display: table-row-group !important;
+  }
+
+  #resultado tr {
     display: table-row !important;
+    page-break-inside: avoid !important;
+    background: #fff !important;
   }
-  .tabela-impressao th, .tabela-impressao td {
+
+  #resultado th,
+  #resultado td {
     display: table-cell !important;
+    padding: 10px 12px !important;
+    border: 1px solid #000 !important;
+    background: #fff !important;
+    color: #000 !important;
+    text-align: left !important;
+    font-size: 12pt !important;
   }
-}
 
+  #resultado th {
+    font-weight: 700 !important;
+  }
 
-/* IMPRESSÃO 100% PRETO E BRANCO */
-@media print {
-  html, body, #resultado, #resultado * {
+  #resultado .qtd {
     color: #000 !important;
-    background: #fff !important;
-    box-shadow: none !important;
-    text-shadow: none !important;
+    font-weight: 700 !important;
   }
-  .print-linha {
-    background: #000 !important;
-  }
-  .print-cabecalho h2 {
-    color: #000 !important;
-    background: #fff !important;
-    border: 1px solid #000 !important;
-  }
-  .print-dados div {
-    border: 1px solid #000 !important;
-  }
-  .print-dados span {
-    color: #000 !important;
-  }
-  .tabela-impressao th,
-  .tabela-impressao td {
-    color: #000 !important;
-    background: #fff !important;
-    border: 1px solid #000 !important;
-  }
-  .tabela-impressao .total th {
-    color: #000 !important;
-    background: #fff !important;
+
+  #resultado .total th {
     border-top: 2px solid #000 !important;
+    background: #fff !important;
+    color: #000 !important;
     font-weight: 800 !important;
+  }
+
+  .btn-print,
+  .screen > h2,
+  .rodape-sistema {
+    display: none !important;
   }
 }
