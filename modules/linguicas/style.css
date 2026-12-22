@@ -450,3 +450,40 @@ TOPBAR PADRÃO MS GASTRO TECH
     display: table-cell !important;
   }
 }
+
+
+/* IMPRESSÃO 100% PRETO E BRANCO */
+@media print {
+  html, body, #resultado, #resultado * {
+    color: #000 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  .print-linha {
+    background: #000 !important;
+  }
+  .print-cabecalho h2 {
+    color: #000 !important;
+    background: #fff !important;
+    border: 1px solid #000 !important;
+  }
+  .print-dados div {
+    border: 1px solid #000 !important;
+  }
+  .print-dados span {
+    color: #000 !important;
+  }
+  .tabela-impressao th,
+  .tabela-impressao td {
+    color: #000 !important;
+    background: #fff !important;
+    border: 1px solid #000 !important;
+  }
+  .tabela-impressao .total th {
+    color: #000 !important;
+    background: #fff !important;
+    border-top: 2px solid #000 !important;
+    font-weight: 800 !important;
+  }
+}
