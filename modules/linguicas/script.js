@@ -462,12 +462,126 @@ function verReceita(index) {
 }
 
 
-/* Imprime somente a receita atualmente exibida */
+/*********************************
+ * IMPRESSÃO A4 - PRETO E BRANCO
+ * Imprime uma cópia isolada da receita,
+ * sem herdar o layout escuro do sistema.
+ *********************************/
 function imprimirReceita() {
   const resultado = document.getElementById('resultado');
-  if (!resultado || !resultado.innerHTML.trim()) {
+  if (!resultado || !resultado.querySelector('table')) {
     alert('Gere ou selecione uma receita antes de imprimir.');
     return;
   }
-  window.print();
+
+  const janela = window.open('', '_blank', 'width=900,height=700');
+  if (!janela) {
+    alert('Permita pop-ups para este site para abrir a impressão.');
+    return;
+  }
+
+  const receita = resultado.cloneNode(true);
+  const titulo = receita.querySelector('h3');
+  const tabela = receita.querySelector('table');
+
+  // Remove estilos e classes da aplicação que poderiam interferir na impressão.
+  receita.removeAttribute('class');
+  receita.removeAttribute('style');
+  receita.querySelectorAll('*').forEach(el => {
+    el.removeAttribute('class');
+    el.removeAttribute('style');
+  });
+
+  janela.document.open();
+  janela.document.write(`<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Receita - Impressão</title>
+<style>
+  @page { size: A4 portrait; margin: 12mm; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    color: #000;
+    font-family: Arial, Helvetica, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .folha {
+    width: 100%;
+    border: 1.5px solid #000;
+    border-radius: 5mm;
+    padding: 8mm;
+  }
+  h3 {
+    display: block;
+    margin: 0 0 7mm;
+    padding: 2mm 0 5mm;
+    color: #000;
+    background: #fff;
+    border: 0;
+    text-align: center;
+    font-size: 25pt;
+    line-height: 1.2;
+    font-weight: 800;
+  }
+  table {
+    display: table;
+    width: 100%;
+    border: 1.3px solid #000;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 4mm;
+    overflow: hidden;
+    background: #fff;
+    color: #000;
+  }
+  tr { display: table-row; break-inside: avoid; page-break-inside: avoid; }
+  th, td {
+    display: table-cell;
+    padding: 3.2mm 3.5mm;
+    border: 0;
+    border-bottom: 1px solid #000;
+    background: #fff;
+    color: #000;
+    font-size: 13pt;
+    line-height: 1.25;
+    text-align: left;
+    vertical-align: middle;
+  }
+  tr > :first-child {
+    width: 62%;
+    border-right: 1px solid #000;
+  }
+  tr > :last-child { width: 38%; }
+  tr:last-child > * {
+    border-bottom: 0;
+    font-weight: 800;
+  }
+  tr:last-child th { font-size: 14pt; }
+  .qtd { font-weight: 700; text-align: center; }
+  @media print {
+    body { width: 100%; }
+    .folha { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+  <main class="folha">${receita.innerHTML}</main>
+  <script>
+    window.addEventListener('load', function () {
+      window.focus();
+      window.print();
+    });
+    window.addEventListener('afterprint', function () {
+      window.close();
+    });
+  <\/script>
+</body>
+</html>`);
+  janela.document.close();
 }
