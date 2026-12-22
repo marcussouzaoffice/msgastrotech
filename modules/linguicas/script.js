@@ -333,8 +333,26 @@ function gerarReceita() {
     // 🔹 começa com o peso da proteína
     let totalReceitaGramas = totalKg * 1000;
 
-    let html = `<h3>${sabor} (${totalKg} kg)</h3><table>
-      <tr><th>Ingrediente</th><th>Quantidade</th></tr>`;
+    const responsavelReceita = document.getElementById('responsavel').value.trim() || 'Não informado';
+    const dataReceita = new Date().toLocaleString('pt-BR');
+
+    let html = `
+      <div class="print-cabecalho">
+        <div class="print-marca">MS GASTRO TECH</div>
+        <div class="print-submarca">RECIPE ENGINE • LINGUIÇAS</div>
+        <h1>FICHA TÉCNICA DE PRODUÇÃO</h1>
+        <div class="print-linha"></div>
+        <div class="print-dados">
+          <div><span>PRODUTO</span><strong>${sabor}</strong></div>
+          <div><span>TIPO DE PROTEÍNA</span><strong>${tipo === 'frango' ? 'Frango' : tipo === 'bovina' ? 'Bovina' : 'Suína'}</strong></div>
+          <div><span>PESO DA PROTEÍNA</span><strong>${totalKg.toLocaleString('pt-BR')} kg</strong></div>
+          <div><span>RESPONSÁVEL</span><strong>${responsavelReceita}</strong></div>
+          <div><span>DATA DE GERAÇÃO</span><strong>${dataReceita}</strong></div>
+        </div>
+        <h2>INGREDIENTES E QUANTIDADES</h2>
+      </div>
+      <table class="tabela-impressao">
+        <thead><tr><th>Ingrediente</th><th>Quantidade</th></tr></thead><tbody>`;
 
     lista.forEach(item => {
       let qtd = '';
@@ -388,23 +406,32 @@ html += `
   </tr>
 `;
 
-    html += '</table>';
+    html += '</tbody></table>';
 
     document.getElementById('resultado').innerHTML = html;
 
     salvarHistorico({
-      responsavel: document.getElementById('responsavel').value,
+      responsavel: responsavelReceita,
       tipo: tipo,
       sabor: sabor,
       peso: totalKg,
       pesoTotalReceita: totalReceitaKg,
       newCor: newCorGramas,
-      data: new Date().toLocaleString(),
+      data: dataReceita,
       receitaHTML: html
     });
 
     nextScreen(); // RESULTADO
   }, 1800);
+}
+
+function imprimirReceita() {
+  const resultado = document.getElementById('resultado');
+  if (!resultado || !resultado.innerHTML.trim()) {
+    alert('Gere ou selecione uma receita antes de imprimir.');
+    return;
+  }
+  window.print();
 }
 
 function salvarHistorico(dados) {
