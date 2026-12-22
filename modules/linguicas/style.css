@@ -409,3 +409,74 @@ TOPBAR PADRÃO MS GASTRO TECH
     display: none !important;
   }
 }
+
+
+/* AJUSTE FINAL: MODELO VISUAL DA PRÉVIA A4 */
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  #resultado {
+    box-sizing: border-box !important;
+    min-height: 0 !important;
+    padding: 7mm !important;
+    border: 1.5px solid #000 !important;
+    border-radius: 5mm !important;
+  }
+
+  #resultado h3 {
+    margin: 0 0 7mm !important;
+    padding: 2mm 0 5mm !important;
+    border: 0 !important;
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 25pt !important;
+    line-height: 1.2 !important;
+    font-weight: 800 !important;
+    text-align: center !important;
+  }
+
+  #resultado table {
+    width: 100% !important;
+    border: 1.2px solid #000 !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    border-radius: 4mm !important;
+    overflow: hidden !important;
+  }
+
+  #resultado th,
+  #resultado td {
+    padding: 3.2mm 3.5mm !important;
+    border: 0 !important;
+    border-bottom: 1px solid #000 !important;
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 13pt !important;
+    line-height: 1.25 !important;
+  }
+
+  #resultado tr > :first-child {
+    width: 62% !important;
+    border-right: 1px solid #000 !important;
+  }
+
+  #resultado tr > :last-child {
+    width: 38% !important;
+  }
+
+  #resultado tr:last-child > * {
+    border-bottom: 0 !important;
+    font-weight: 800 !important;
+  }
+
+  #resultado tr.total th {
+    font-size: 14pt !important;
+  }
+
+  #resultado .qtd {
+    text-align: center !important;
+  }
+}
