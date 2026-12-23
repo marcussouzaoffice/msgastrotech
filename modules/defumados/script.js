@@ -54,6 +54,22 @@ function formatarLitros(litros) {
 }
 
 /*********************************
+ RÓTULO DINÂMICO DO PESO
+*********************************/
+function atualizarRotuloPeso() {
+  const tipo = document.getElementById("tipoProduto").value;
+  const campoPeso = document.getElementById("peso");
+
+  if (tipo === "hamburguerFrango") {
+    campoPeso.placeholder = "Peso do frango (kg)";
+  } else if (tipo === "relish") {
+    campoPeso.placeholder = "Peso do pepino (kg)";
+  } else {
+    campoPeso.placeholder = "Peso da proteína (kg)";
+  }
+}
+
+/*********************************
  GERAR RECEITA
 *********************************/
 function gerarReceita() {
@@ -75,7 +91,7 @@ function gerarReceita() {
     let totalReceitaG = pesoProteinaG;
 
     let html = `
-      <h3>${tipo.toUpperCase()} (${pesoKg} kg)</h3>
+      <h3>${tipo === "hamburguerFrango" ? "HAMBÚRGUER DE FRANGO" : tipo.toUpperCase()} (${pesoKg} kg)</h3>
       <table>
         <tr>
           <th>Ingrediente</th>
@@ -134,6 +150,26 @@ function gerarReceita() {
       addPercentual("Açúcar mascavo", 3);
 
       // ❌ não entra New Cor
+    }
+
+    /* =========================
+       HAMBÚRGUER DE FRANGO
+       Percentuais calculados sobre
+       o peso do frango informado.
+    ========================= */
+    if (tipo === "hamburguerFrango") {
+
+      // Água: considera 1 g ≈ 1 ml para apresentação em volume.
+      const aguaG = pesoProteinaG * 0.16;
+      totalReceitaG += aguaG;
+      const aguaTexto = aguaG >= 1000
+        ? formatarLitros(aguaG / 1000)
+        : Math.round(aguaG) + " ml";
+      html += `<tr><td>Água</td><td class="qtd">${aguaTexto}</td></tr>`;
+
+      addPercentual("Sal", 1.6);
+      addPercentual("Alho", 1);
+      addPercentual("Bacon", 20);
     }
 
     /* =========================
@@ -216,7 +252,7 @@ function montarHistorico() {
   historico.slice().reverse().forEach((item, index) => {
     html += `
       <div class="card-historico">
-        <strong>${item.tipo.toUpperCase()}</strong><br>
+        <strong>${item.tipo === "hamburguerFrango" ? "HAMBÚRGUER DE FRANGO" : item.tipo.toUpperCase()}</strong><br>
         ${item.pesoKg} kg<br>
         <small>${item.data}</small><br>
         <em>${item.responsavel}</em><br><br>

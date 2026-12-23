@@ -53,15 +53,16 @@
       <button class="btn secondary" onclick="abrirHistorico()">📜 Histórico</button>
       <button class="btn secondary" onclick="irInicio()">Início</button>
 
-      <select id="tipoProduto">
+      <select id="tipoProduto" onchange="atualizarRotuloPeso()">
         <option value="">Selecione o produto</option>
         <option value="panceta">Panceta Defumada</option>
         <option value="copa">Copa Lombo Defumada</option>
         <option value="frango">Frango Defumado</option>
+        <option value="hamburguerFrango">Hambúrguer de Frango</option>
         <option value="relish">Relish</option>
       </select>
 
-      <input type="number" id="peso" placeholder="Peso da proteína ou pepino (kg)">
+      <input type="number" id="peso" placeholder="Peso da proteína ou pepino (kg)" step="0.01" min="0">
 
       <button class="btn primary" onclick="gerarReceita()">Gerar Receita</button>
     </section>
