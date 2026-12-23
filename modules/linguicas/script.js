@@ -61,8 +61,8 @@ function carregarSabores(tipo) {
     frango: ['Goiana', 'Frangolone', 'Frangalho', 'Marguerita'],
     bovina: ['Mandaka', 'Pantaneira', 'Nordestina', 'Cuiabana', 'Costela Angus'],
     suina: [
-      'Bierwurst', 'Clássica', 'Rapadura', 'Pimenta Biquinho',
-      'Queijo Coalho', 'Queijo Picante', 'Apimentada',
+      'Bierwurst', 'Clássica', 'Clássica com Provolone', 'Rapadura', 'Pimenta Biquinho',
+      'Queijo Coalho', 'Queijo com Azeitona', 'Queijo Picante', 'Apimentada',
       'Suave', 'Salsicha Parrilheira', 'Apimentada DM'
     ]
   };
@@ -202,6 +202,27 @@ const receitas = {
     { nome: 'Liga Gel', tipo: '%', valor: 0.5 },
     { nome: 'Cura', tipo: '%', valor: 0.25 },
     { nome: 'Pimenta bode', tipo: 'gkg', valor: 2 }
+  ],
+
+  'Clássica com Provolone': [
+    { nome: 'Água', tipo: '%', valor: 35 },
+    { nome: 'Sal', tipo: '%', valor: 2.4 },
+    { nome: 'Alho in natura', tipo: '%', valor: 1.3 },
+    { nome: 'Liga Gel', tipo: '%', valor: 0.5 },
+    { nome: 'Cura', tipo: '%', valor: 0.25 },
+    { nome: 'Pimenta bode', tipo: 'gkg', valor: 2 },
+    { nome: 'Queijo provolone', tipo: 'gkg', valor: 120 }
+  ],
+
+  'Queijo com Azeitona': [
+    { nome: 'Água', tipo: '%', valor: 35 },
+    { nome: 'Sal', tipo: '%', valor: 2.4 },
+    { nome: 'Alho in natura', tipo: '%', valor: 1.3 },
+    { nome: 'Liga Gel', tipo: '%', valor: 0.5 },
+    { nome: 'Cura', tipo: '%', valor: 0.25 },
+    { nome: 'Pimenta bode', tipo: 'gkg', valor: 2 },
+    { nome: 'Queijo coalho', tipo: 'gkg', valor: 120 },
+    { nome: 'Azeitona', tipo: 'gkg', valor: 80 }
   ],
 
   Rapadura: [
